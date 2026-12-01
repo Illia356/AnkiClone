@@ -30,6 +30,7 @@ public class Visuals {
     private final JMenuBar menuBar = new JMenuBar();
     private final JMenu fileMenu = new JMenu("File");
     private final JMenuItem aboutItem = new JMenuItem("About");
+    private final JMenuItem mainMenuItem = new JMenuItem("Go Back");
     private final JMenuItem exitItem = new JMenuItem("Exit");
 
     public Visuals( ) {
@@ -127,9 +128,15 @@ public class Visuals {
         translation.setText("");
     }
 
-    public void showStudyScreen() { cardLayout.show(mainContainer, "STUDY"); }
+    public void showStudyScreen() {
+        mainMenuItem.setVisible(true);
+        cardLayout.show(mainContainer, "STUDY");
+    }
 
-    public void showMenuScreen() { cardLayout.show(mainContainer, "MENU"); }
+    public void showMenuScreen() {
+        mainMenuItem.setVisible(false);
+        cardLayout.show(mainContainer, "MENU");
+    }
 
     public void setDemoMenuAction(ActionListener action) { demoMenuButton.addActionListener(action); }
 
@@ -142,7 +149,10 @@ public class Visuals {
     public void setShowAnswerButton(ActionListener action)  { showAnswerButton.addActionListener(action); }
 
     private void initMenuPanel() {
+        mainMenuItem.setVisible(false);
+
         fileMenu.add(aboutItem);
+        fileMenu.add(mainMenuItem);
         fileMenu.addSeparator();
         fileMenu.add(exitItem);
 
@@ -170,6 +180,8 @@ public class Visuals {
     }
 
     public JMenuItem getAboutItem() { return aboutItem; }
+
+    public JMenuItem getMainMenuItem() { return mainMenuItem; }
 
     public JMenuItem getExitItem() { return exitItem; }
 

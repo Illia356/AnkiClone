@@ -47,6 +47,7 @@ public class Controller {
 
     private void menuButtonsInit() {
         visuals.getAboutItem().addActionListener(e -> visuals.showInformationMessage("Mini Anki clone! Build 20.11.2026"));
+        visuals.getMainMenuItem().addActionListener(e -> visuals.showMenuScreen());
         visuals.getExitItem().addActionListener(e -> System.exit(1));
     }
 }
