@@ -4,16 +4,28 @@ import java.awt.event.ActionListener;
 
 public class Visuals {
     private JFrame frame;
-    private JPanel panel;
+
+    private CardLayout cardLayout;
+
+    private JPanel mainContainer;
+    private JPanel menuPanel;
+    private JPanel studyPanel;
+
+    private JPanel centerPanel;
+    private JPanel centerPanelMenu;
+    private JPanel bottomPanel;
 
     private JButton showAnswerButton;
     private JButton nextCardButton;
     private JButton previousCardButton;
+    private JButton demoMenuButton;
 
     private JLabel word;
     private JLabel pronunciation;
     private JLabel translation;
     private JLabel romaji;
+
+    private JLabel menuText;
 
     private final JMenuBar menuBar = new JMenuBar();
     private final JMenu fileMenu = new JMenu("File");
@@ -31,21 +43,45 @@ public class Visuals {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLocationRelativeTo(null);
 
-        panel = new JPanel(new BorderLayout(10, 20));
+        cardLayout = new CardLayout(10,20);
+        mainContainer = new JPanel(cardLayout);
 
-        panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        initMainMenu();
+        initStudy();
 
-        initLabels();
-        initButtons();
-        initMenu();
+        mainContainer.add(menuPanel, "MENU");
+        mainContainer.add(studyPanel, "STUDY");
 
-        frame.add(panel);
-
+        frame.add(mainContainer);
         frame.setVisible(true);
     }
 
+    private void initMainMenu() {
+        menuPanel = new JPanel(new BorderLayout(10 ,20));
+        menuPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+
+        setMainMenu();
+    }
+
+    private void setMainMenu() {
+        centerPanelMenu = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 10));
+        demoMenuButton = new JButton("Just demo menu");
+
+        centerPanelMenu.add(demoMenuButton);
+        menuPanel.add(centerPanelMenu, BorderLayout.CENTER);
+    }
+
+    private void initStudy() {
+        studyPanel = new JPanel(new BorderLayout(10 ,20));
+        studyPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+
+        initLabels();
+        initButtons();
+        initMenuPanel();
+    }
+
     private void initLabels() {
-        JPanel centerPanel = new JPanel(new GridLayout(4,1,5,5));
+        centerPanel = new JPanel(new GridLayout(4,1,5,5));
 
         word = new JLabel("", SwingConstants.CENTER);
         pronunciation = new JLabel("", SwingConstants.CENTER);
@@ -57,11 +93,11 @@ public class Visuals {
         centerPanel.add(romaji);
         centerPanel.add(translation);
 
-        panel.add(centerPanel, BorderLayout.CENTER);
+        studyPanel.add(centerPanel, BorderLayout.CENTER);
     }
 
     private void initButtons() {
-        JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 10));
+        bottomPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 10));
 
         showAnswerButton= new JButton("Show Answer");
         nextCardButton = new JButton("Next card");
@@ -71,7 +107,7 @@ public class Visuals {
         bottomPanel.add(nextCardButton);
         bottomPanel.add(previousCardButton);
 
-        panel.add(bottomPanel, BorderLayout.SOUTH);
+        studyPanel.add(bottomPanel, BorderLayout.SOUTH);
     }
 
     private void setVisuals() {
@@ -91,6 +127,12 @@ public class Visuals {
         translation.setText("");
     }
 
+    public void showStudyScreen() { cardLayout.show(mainContainer, "STUDY"); }
+
+    public void showMenuScreen() { cardLayout.show(mainContainer, "MENU"); }
+
+    public void setDemoMenuAction(ActionListener action) { demoMenuButton.addActionListener(action); }
+
     public void setNextAction(ActionListener action) {
         nextCardButton.addActionListener(action);
     }
@@ -99,7 +141,7 @@ public class Visuals {
 
     public void setShowAnswerButton(ActionListener action)  { showAnswerButton.addActionListener(action); }
 
-    private void initMenu() {
+    private void initMenuPanel() {
         fileMenu.add(aboutItem);
         fileMenu.addSeparator();
         fileMenu.add(exitItem);
@@ -145,9 +187,5 @@ public class Visuals {
 
     public JLabel getRomaji() {
         return romaji;
-    }
-
-    public JButton getShowAnswerButton() {
-        return showAnswerButton;
     }
 }

@@ -2,7 +2,7 @@ public class Controller {
     private final Deck deck;
     private final Visuals visuals;
 
-    private boolean visibleAnswer = false;
+    private boolean answerVisible = false;
 
     public Controller(Deck deck, Visuals visuals) {
         this.deck = deck;
@@ -11,25 +11,34 @@ public class Controller {
 
     private void nextCard() {
         deck.nextCard();
+
+        answerVisible = false;
+        visuals.hideTranslation();
+
         visuals.updateVisuals(deck.getCurrentIndex());
     }
 
     private void previousCard() {
         deck.previousCard();
+
+        answerVisible = false;
+        visuals.hideTranslation();
+
         visuals.updateVisuals(deck.getCurrentIndex());
     }
 
     private void toggleAnswer() {
-        if (!visibleAnswer) {
-            visibleAnswer = true;
+        if (!answerVisible) {
+            answerVisible = true;
             visuals.showTranslation(deck.getCurrentIndex().getTranslation());
         } else {
-            visibleAnswer = false;
+            answerVisible = false;
             visuals.hideTranslation();
         }
     }
 
     public void initialize() {
+        visuals.setDemoMenuAction(e -> visuals.showStudyScreen());
         visuals.setNextAction(e -> nextCard());
         visuals.setPreviousAction(e -> previousCard());
         visuals.setShowAnswerButton(e -> toggleAnswer());
