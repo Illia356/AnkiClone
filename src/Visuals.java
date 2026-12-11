@@ -18,7 +18,9 @@ public class Visuals {
     private JButton showAnswerButton;
     private JButton nextCardButton;
     private JButton previousCardButton;
-    private JButton demoMenuButton;
+
+    private JButton loadFromFileButton;
+    private JButton loadFromDatabaseButton;
 
     private JLabel word;
     private JLabel pronunciation;
@@ -59,17 +61,9 @@ public class Visuals {
 
     private void initMainMenu() {
         menuPanel = new JPanel(new BorderLayout(10 ,20));
-        menuPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        menuPanel.setBorder(BorderFactory.createEmptyBorder(40, 20, 20, 20));
 
         setMainMenu();
-    }
-
-    private void setMainMenu() {
-        centerPanelMenu = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 10));
-        demoMenuButton = new JButton("Just demo menu");
-
-        centerPanelMenu.add(demoMenuButton);
-        menuPanel.add(centerPanelMenu, BorderLayout.CENTER);
     }
 
     private void initStudy() {
@@ -79,6 +73,16 @@ public class Visuals {
         initLabels();
         initButtons();
         initMenuPanel();
+    }
+
+    private void setMainMenu() {
+        centerPanelMenu = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 10));
+        loadFromFileButton = new JButton("Load cards from the file");
+        loadFromDatabaseButton = new JButton("Load from the Database");
+
+        centerPanelMenu.add(loadFromFileButton);
+        centerPanelMenu.add(loadFromDatabaseButton);
+        menuPanel.add(centerPanelMenu, BorderLayout.CENTER);
     }
 
     private void initLabels() {
@@ -138,7 +142,7 @@ public class Visuals {
         cardLayout.show(mainContainer, "MENU");
     }
 
-    public void setDemoMenuAction(ActionListener action) { demoMenuButton.addActionListener(action); }
+    public void setDemoMenuAction(ActionListener action) { loadFromFileButton.addActionListener(action); }
 
     public void setNextAction(ActionListener action) {
         nextCardButton.addActionListener(action);
