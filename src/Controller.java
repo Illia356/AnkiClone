@@ -1,6 +1,7 @@
 public class Controller {
-    private final Deck deck;
+    private Deck deck;
     private final Visuals visuals;
+    private CsvDeckLoader deckLoader;
 
     private boolean answerVisible = false;
 
@@ -37,8 +38,25 @@ public class Controller {
         }
     }
 
+    public void readFromCsv(String filePath) {
+        this.deck = deckLoader.loadDeck(filePath);
+    }
+
+    public void saveToCv(String filepath) {
+        deckLoader.saveDeck(deck, filepath);
+    }
+
+    private void setDeckLoader() {
+        String filePath = visuals.chooseCsvFile();
+
+        if (filePath != null) {
+            deck = deckLoader.loadDeck(filePath);
+            visuals.showStudyScreen();
+        }
+    }
+
     public void initialize() {
-        visuals.setDemoMenuAction(e -> visuals.showStudyScreen());
+        visuals.setDemoMenuAction(e -> setDeckLoader());
         visuals.setNextAction(e -> nextCard());
         visuals.setPreviousAction(e -> previousCard());
         visuals.setShowAnswerButton(e -> toggleAnswer());

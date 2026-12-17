@@ -17,6 +17,10 @@ public class Deck {
         return cards.get(currentIndex);
     }
 
+    public List<Flashcard> getCards() {
+        return cards;
+    }
+
     public void nextCard() {
         if(cards.isEmpty()) {
             return;

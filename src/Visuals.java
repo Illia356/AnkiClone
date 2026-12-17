@@ -1,4 +1,5 @@
 import javax.swing.*;
+import javax.swing.filechooser.FileNameExtensionFilter;
 import java.awt.*;
 import java.awt.event.ActionListener;
 
@@ -181,6 +182,18 @@ public class Visuals {
     public void hideTranslation() {
         translation.setText("");
         showAnswerButton.setText("Show Answer");
+    }
+
+    public String chooseCsvFile() {
+        JFileChooser chooser = new JFileChooser();
+        chooser.setDialogTitle("Choose CSV file");
+        chooser.setFileFilter(new FileNameExtensionFilter("CSV file(*.csv)", "csv"));
+
+        int result = chooser.showOpenDialog(frame);
+        if (result == JFileChooser.APPROVE_OPTION) {
+            return chooser.getSelectedFile().getAbsolutePath();
+        }
+        return null;
     }
 
     public JMenuItem getAboutItem() { return aboutItem; }
