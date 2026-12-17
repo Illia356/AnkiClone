@@ -1,7 +1,7 @@
 public class Controller {
     private Deck deck;
     private final Visuals visuals;
-    private CsvDeckLoader deckLoader;
+    private final CsvDeckLoader deckLoader = new CsvDeckLoader();
 
     private boolean answerVisible = false;
 
@@ -52,6 +52,7 @@ public class Controller {
         if (filePath != null) {
             deck = deckLoader.loadDeck(filePath);
             visuals.showStudyScreen();
+            visuals.updateVisuals(deck.getCurrentIndex());
         }
     }
 
