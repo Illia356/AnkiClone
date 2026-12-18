@@ -23,6 +23,8 @@ public class Visuals {
     private JButton loadFromFileButton;
     private JButton loadFromDatabaseButton;
 
+    private JButton[] ratingButtons = new JButton[5];
+
     private JLabel word;
     private JLabel pronunciation;
     private JLabel translation;
@@ -109,6 +111,12 @@ public class Visuals {
         nextCardButton = new JButton("Next card");
         previousCardButton = new JButton("Previous card");
 
+        for (int i = 0; i < ratingButtons.length; i++) {
+            ratingButtons[i] = new JButton(String.valueOf(i + 1));
+            ratingButtons[i].setVisible(false); //too lazy to do it now
+            bottomPanel.add(ratingButtons[i]);
+        }
+
         bottomPanel.add(showAnswerButton);
         bottomPanel.add(nextCardButton);
         bottomPanel.add(previousCardButton);
@@ -171,6 +179,15 @@ public class Visuals {
                 message,
                 "Information",
                 JOptionPane.INFORMATION_MESSAGE
+        );
+    }
+
+    public void showErrorMessage(String message) {
+        JOptionPane.showMessageDialog(
+                frame,
+                message,
+                "Error",
+                JOptionPane.ERROR_MESSAGE
         );
     }
 

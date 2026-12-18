@@ -1,3 +1,5 @@
+import java.io.IOException;
+
 public class Controller {
     private Deck deck;
     private final Visuals visuals;
@@ -39,18 +41,26 @@ public class Controller {
     }
 
     public void readFromCsv(String filePath) {
-        this.deck = deckLoader.loadDeck(filePath);
+        try {
+            this.deck = deckLoader.loadDeck(filePath);
+        } catch (IOException e) {
+            visuals.showErrorMessage("Cannot read this file");
+        }
     }
 
     public void saveToCv(String filepath) {
-        deckLoader.saveDeck(deck, filepath);
+        try {
+            deckLoader.saveDeck(deck, filepath);
+        } catch (IOException e) {
+            visuals.showErrorMessage("Deck cannot be saved to the file");
+        }
     }
 
     private void setDeckLoader() {
         String filePath = visuals.chooseCsvFile();
 
         if (filePath != null) {
-            deck = deckLoader.loadDeck(filePath);
+            readFromCsv(filePath);
             visuals.showStudyScreen();
             visuals.updateVisuals(deck.getCurrentIndex());
         }

@@ -9,7 +9,7 @@ import java.nio.file.Paths;
 public class CsvDeckLoader implements DeckReader {
 
     @Override
-    public Deck loadDeck(String filePath) {
+    public Deck loadDeck(String filePath) throws IOException {
         Deck deck = new Deck();
         Path path = Paths.get(filePath);
 
@@ -25,15 +25,13 @@ public class CsvDeckLoader implements DeckReader {
                 String translation = lines[3];
                 deck.add(new Flashcard(word, reading, romaji, translation));
             }
-        } catch (IOException e) {
-            throw new RuntimeException("Cannot read this file");
         }
 
         return deck;
     }
 
     @Override
-    public void saveDeck(Deck deck, String filepath) {
+    public void saveDeck(Deck deck, String filepath) throws IOException {
         Path path = Paths.get(filepath);
 
         try (BufferedWriter bufferedWriter = Files.newBufferedWriter(path, StandardCharsets.UTF_8)) {
@@ -44,8 +42,6 @@ public class CsvDeckLoader implements DeckReader {
                 bufferedWriter.write(line);
                 bufferedWriter.newLine();
             }
-        } catch (IOException e) {
-            throw new RuntimeException("Couldnt write to the file");
         }
     }
 }
